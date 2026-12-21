@@ -1,13 +1,18 @@
 # Image Rotation, Resampling and Alignment
  
 This project rotates an image around its center, then finds how many degrees it was rotated and straightens it. It was made for the Digital Image Processing course.
+
+## Research question
+
+1. Inside the part of the image that stays valid after rotation, does bicubic interpolation keep more quality than bilinear, and bilinear more than nearest? (Section 2: yes, on all three test images.)
+2. Can the rotation angle of a text page be found from its straight lines, and when is it ambiguous? (Sections 3-5: the error is about 0.01 degrees, but lines cannot tell 0 from 180 degrees.)
  
 The full report is in [Final_Report.pdf](Final_Report.pdf).
  
 ## How to run
  
 ```bash
-pip install opencv-python numpy
+pip install -r requirements.txt
 python proje.py
 ```
  
@@ -22,14 +27,16 @@ cd alignment
 python gun3.py
 ```
  
-The tests in the `interpolation` folder also need `matplotlib` and `scikit-image`. They are explained in [interpolation/README.md](interpolation/README.md).
+The tests in the `interpolation` folder are explained in [interpolation/README.md](interpolation/README.md).
+
+Tested with Python 3.11, NumPy 2.4, OpenCV 5.1, Matplotlib 3.11 and scikit-image 0.26.
  
 ## Files
  
 | File | What it does |
 | --- | --- |
 | `proje.py` | Main program, runs rotation, interpolation and alignment together |
-| `main.py` | Rotates `input.jpg` pixel by pixel with inverse mapping (0-180 degrees) |
+| `main.py` | Rotates `input.jpg` pixel by pixel with inverse mapping (0-180 degrees, clockwise) |
 | `interpolation/rotation.py` | Faster rotation with nearest, bilinear and bicubic |
 | `interpolation/interpolation.py` | The three methods written step by step |
 | `interpolation/quality.py` | Measures the quality of the three methods |
@@ -39,6 +46,8 @@ The tests in the `interpolation` folder also need `matplotlib` and `scikit-image
 ## 1. Rotation
  
 For every pixel in the new image, we calculate where it was in the old image and take the color from there (inverse mapping). This way there are no empty pixels inside the image. The new image is made bigger so the corners are not cut.
+
+Direction: `main.py` turns the image clockwise. `interpolation/rotation.py` and `proje.py` turn it counter-clockwise for a positive angle, the same as OpenCV, so the angle found in section 3 can be used directly.
  
 ![Drawing rotated from 0 to 180 degrees](interpolation/results/rotation/all_angles_bilinear.png)
  
