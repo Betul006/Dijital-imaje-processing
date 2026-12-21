@@ -118,17 +118,21 @@ def rotated_size(width, height, angle):
     return new_width, new_height
 
 
-def rotate(image, angle, method="bilinear", expand=True, fill=0):
+def rotate(image, angle, method="bilinear", expand=True, fill=0, output_size=None):
     """Rotate the image counter-clockwise by angle degrees around its center.
 
     expand=True  -> canvas grows so no corner is cut off.
     expand=False -> output keeps the input size (corners are cropped).
+    output_size=(width, height) sets the canvas size directly; the centers of
+    input and output still line up. Used to rotate back into the original frame.
 
     Returns (rotated_image, valid_mask). valid_mask is True where the output
     pixel comes from inside the input image; other pixels get `fill`.
     """
     height, width = image.shape[:2]
-    if expand:
+    if output_size is not None:
+        new_width, new_height = output_size
+    elif expand:
         new_width, new_height = rotated_size(width, height, angle)
     else:
         new_width, new_height = width, height
