@@ -1,0 +1,37 @@
+split,condition,method,success,median,mean,none,seconds
+validation,clean,hough (project),100.0,0.0085,0.0082,0,0.0216
+validation,clean,projection profile (baseline),100.0,0.05,0.05,0,0.1898
+validation,noise 10,hough (project),100.0,0.004,0.0058,0,0.0212
+validation,noise 10,projection profile (baseline),100.0,0.05,0.0583,0,0.2002
+validation,noise 25,hough (project),16.6667,60.0,50.0,0,0.0679
+validation,noise 25,projection profile (baseline),100.0,0.05,0.075,0,0.2068
+validation,noise 50,hough (project),16.6667,37.5,35.0,0,0.1146
+validation,noise 50,projection profile (baseline),83.3333,0.1,14.8833,0,0.2166
+validation,blur 1,hough (project),100.0,0.007,0.0077,0,0.0217
+validation,blur 1,projection profile (baseline),91.6667,0.05,7.5,0,0.2179
+validation,blur 2,hough (project),100.0,0.007,0.0077,0,0.014
+validation,blur 2,projection profile (baseline),33.3333,89.1,59.5833,0,0.2178
+validation,blur 4,hough (project),0.0,nan,nan,12,0.0026
+validation,blur 4,projection profile (baseline),0.0,89.5,88.0,0,0.2236
+validation,uneven light,hough (project),100.0,0.007,0.0076,0,0.0215
+validation,uneven light,projection profile (baseline),8.3333,45.0,45.0417,0,0.2317
+validation,occlusion,hough (project),100.0,0.0105,0.0087,0,0.0138
+validation,occlusion,projection profile (baseline),0.0,67.5,67.3917,0,0.2233
+test,clean,hough (project),100.0,0.0055,0.0083,0,0.0104
+test,clean,projection profile (baseline),100.0,0.0,0.06,0,0.2349
+test,noise 10,hough (project),100.0,0.005,0.0091,0,0.0108
+test,noise 10,projection profile (baseline),100.0,0.0,0.0617,0,0.2352
+test,noise 25,hough (project),16.6667,45.0,39.5,0,0.0614
+test,noise 25,projection profile (baseline),100.0,0.0,0.06,0,0.2311
+test,noise 50,hough (project),13.3333,45.0,39.5,0,0.0971
+test,noise 50,projection profile (baseline),100.0,0.1,0.07,0,0.2266
+test,blur 1,hough (project),100.0,0.0075,0.0104,0,0.0108
+test,blur 1,projection profile (baseline),100.0,0.0,0.06,0,0.224
+test,blur 2,hough (project),100.0,0.005,0.009,0,0.0087
+test,blur 2,projection profile (baseline),100.0,0.0,0.0583,0,0.2243
+test,blur 4,hough (project),5.0,0.0,0.0,57,0.0026
+test,blur 4,projection profile (baseline),83.3333,0.0,14.975,0,0.2339
+test,uneven light,hough (project),100.0,0.005,0.0089,0,0.0102
+test,uneven light,projection profile (baseline),8.3333,44.85,44.9983,0,0.2162
+test,occlusion,hough (project),100.0,0.007,0.0135,0,0.0073
+test,occlusion,projection profile (baseline),0.0,67.45,67.4167,0,0.2236

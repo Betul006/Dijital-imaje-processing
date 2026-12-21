@@ -5,7 +5,7 @@ This project rotates an image around its center, then finds how many degrees it 
 ## Research question
 
 1. Inside the part of the image that stays valid after rotation, does bicubic interpolation keep more quality than bilinear, and bilinear more than nearest? (Section 2: yes, on all three test images.)
-2. Can the rotation angle of a text page be found from its straight lines, and when is it ambiguous? (Sections 3-5: the error is about 0.01 degrees, but lines cannot tell 0 from 180 degrees.)
+2. Can the rotation angle of a text page be found from its straight lines, and when is it ambiguous? (Sections 3-6: the error is about 0.01 degrees on clean pages, but lines cannot tell 0 from 180 degrees, and strong noise or blur breaks it.)
  
 The full report is in [Final_Report.pdf](Final_Report.pdf).
  
@@ -27,7 +27,14 @@ cd alignment
 python gun3.py
 ```
  
-The tests in the `interpolation` folder are explained in [interpolation/README.md](interpolation/README.md).
+For a demonstration, `demo.py` rotates a page, finds the angle without looking at the original and straightens it (`sonuclar/demo.png`):
+
+```bash
+python demo.py
+python demo.py my_scan.jpg 12 bilinear
+```
+
+The tests in the `interpolation` and `evaluation` folders are explained in [interpolation/README.md](interpolation/README.md) and [evaluation/README.md](evaluation/README.md).
 
 Tested with Python 3.11, NumPy 2.4, OpenCV 5.1, Matplotlib 3.11 and scikit-image 0.26.
  
@@ -42,6 +49,8 @@ Tested with Python 3.11, NumPy 2.4, OpenCV 5.1, Matplotlib 3.11 and scikit-image
 | `interpolation/quality.py` | Measures the quality of the three methods |
 | `alignment/gun3.py` | Finds the rotation angle, also tests a square and a circle |
 | `alignment/gun1.py`, `gun2.py`, `gun2b.py` | First tries for the alignment part |
+| `evaluation/test_robustness.py` | Angle estimation under noise, blur, uneven light and occlusion, against a simpler method |
+| `demo.py` | Rotate, find the angle and straighten one page, saves a figure |
  
 ## 1. Rotation
  
@@ -93,8 +102,24 @@ Nearest has the lowest alignment error only because most pixels go back to their
  
 A square looks the same every 90 degrees and a circle looks the same at every angle, so their real rotation cannot be known from the image. Text lines look the same after 180 degrees, so the program needs the original page to know if the page is upside down.
  
+## 6. Robustness and a simpler baseline
+
+We tested the angle estimation on 5 new synthetic pages that were not used to choose any setting, with noise, blur, uneven light and a dark patch, and compared it with a classic method for scans, the projection profile.
+
+| Condition | Hough (ours) | Projection profile |
+| --- | --- | --- |
+| clean, light noise, light blur | 100% | 100% |
+| strong noise (sigma 25-50) | 13-17% | 100% |
+| strong blur (sigma 4) | 5% | 83% |
+| uneven light | 100% | 8% |
+| dark patch | 100% | 0% |
+
+Success means an error of 1 degree or less. The two methods fail in opposite places: Hough needs clean edges, the projection profile needs evenly lit ink. Details and failure examples are in [evaluation/README.md](evaluation/README.md).
+
+![Failure examples](evaluation/results/failures.png)
+
 ## Limits
  
-The angle is found from straight lines, so it works on text pages but not on every image. We tested it with one page.
+The angle is found from straight lines, so it works on text pages but not on every image. We tested it with one real page and five synthetic pages; more real scans would make the results stronger. Strong noise and strong blur make it fail (section 6).
  
  
