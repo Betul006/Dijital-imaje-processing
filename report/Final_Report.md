@@ -86,8 +86,8 @@ $a = -0.75$.
 
 The page is converted to gray, Canny [5] finds the edges (thresholds 50 and 150) and the probabilistic
 Hough transform [6] finds straight segments (threshold 100, minimum length 1/8 of the image width,
-maximum gap 10 px). Each segment gives a direction in $[0°, 180°)$. A length-weighted histogram with
-1° bins gives the dominant direction; the median of the segments within 5° of the peak refines it.
+maximum gap 10 px). Each segment gives a direction in $[0°, 180°)$. A histogram with 1° bins gives the
+dominant direction; the median of the segments within 5° of the peak refines it.
 To straighten, the page is turned back by the estimate. Because lines cannot distinguish $\alpha$ from
 $\alpha + 180°$, the combined program (`proje.py`) tries both and keeps the one closer to the original
 page; the demonstration (`demo.py`) instead assumes the page is tilted by less than 90°, which needs no
@@ -182,7 +182,7 @@ reference.
 
 On the scanned page the estimate has a mean error of 0.01° and a maximum of 0.03° over the 24 angles,
 for all three interpolation methods. After straightening, the mean gray-level difference to the
-original is 1.69 (nearest), 5.39 (bilinear) and 3.14 (bicubic) on a 0–255 scale. These numbers come
+original is 1.69 (nearest), 5.39 (bilinear) and 3.15 (bicubic) on a 0–255 scale. These numbers come
 from a round trip, so they show that the page is aligned but must not be used to rank the methods
 (section 4.1). Figure 7 shows the demonstration: the page is rotated by 23°, the tilt is found as
 22.99° without the original, and the page is straightened.

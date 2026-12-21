@@ -50,8 +50,6 @@ picture that is not a page (`input.jpg`, row 4) the Hough lines come from the dr
 means nothing.
 
 ## Notes
-- With newer OpenCV versions `HoughLinesP` returns an empty array instead of `None` when it finds no
-  line, and `aci_tahmin()` then returns NaN. `estimate_hough()` treats this as "no answer".
 - The failure figure turns the page back by the estimate that is nearer to the true angle, because
   lines cannot tell 0 from 180 degrees; this is for display only.
 - Results: `results/robustness.csv` (every run, with seeds), `results/summary.csv`,
