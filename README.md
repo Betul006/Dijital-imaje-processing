@@ -2,11 +2,7 @@
  
 This project rotates an image around its center, then finds how many degrees it was rotated and straightens it. It was made for the Digital Image Processing course.
  
-| Rotated page (30°) | Straightened page |
-| --- | --- |
-| ![Rotated page](alignment/gun3_donmus.png) | ![Straightened page](alignment/gun3_duzeltilmis.png) |
- 
-These two images come from `gun3.py`, which keeps the original image size, so the corners are cut. `proje.py` makes the image bigger and does not cut them.
+The full report is in [Final_Report.pdf](Final_Report.pdf).
  
 ## How to run
  
@@ -17,11 +13,22 @@ python proje.py
  
 If `python` is not found on Windows, use `py` instead. It takes about 1-2 minutes. The results are printed as tables, and example images are saved in the `sonuclar` folder.
  
+The other parts can also be run alone:
+ 
+```bash
+python main.py
+ 
+cd alignment
+python gun3.py
+```
+ 
+The tests in the `interpolation` folder also need `matplotlib` and `scikit-image`. They are explained in [interpolation/README.md](interpolation/README.md).
+ 
 ## Files
  
 | File | What it does |
 | --- | --- |
-| `proje.py` | Main program, runs all the parts together |
+| `proje.py` | Main program, runs rotation, interpolation and alignment together |
 | `main.py` | Rotates `input.jpg` pixel by pixel with inverse mapping (0-180 degrees) |
 | `interpolation/rotation.py` | Faster rotation with nearest, bilinear and bicubic |
 | `interpolation/interpolation.py` | The three methods written step by step |
@@ -29,16 +36,39 @@ If `python` is not found on Windows, use `py` instead. It takes about 1-2 minute
 | `alignment/gun3.py` | Finds the rotation angle, also tests a square and a circle |
 | `alignment/gun1.py`, `gun2.py`, `gun2b.py` | First tries for the alignment part |
  
-There is more about the quality tests in [interpolation/README.md](interpolation/README.md).
+## 1. Rotation
  
-## How it works
+For every pixel in the new image, we calculate where it was in the old image and take the color from there (inverse mapping). This way there are no empty pixels inside the image. The new image is made bigger so the corners are not cut.
  
-1. **Rotation:** For every pixel in the new image, we calculate where it was in the old image and take the color from there.
-2. **Interpolation:** That position is usually between pixels, so the color is calculated from the neighbors. Nearest uses 1 pixel, bilinear 4 and bicubic 16.
-3. **Finding the angle:** Canny finds the edges and the Hough transform finds the straight lines. The most common line angle is the rotation angle.
-4. **Straightening:** The page is rotated back by that angle and compared with the original.
+![Drawing rotated from 0 to 180 degrees](interpolation/results/rotation/all_angles_bilinear.png)
  
-## Results
+## 2. Why interpolation matters
+ 
+The position we find in the old image is usually between pixels, so the color has to be calculated from the neighbors. Nearest uses 1 pixel, bilinear 4 and bicubic 16. This changes how the edges look.
+ 
+![Nearest, bilinear and bicubic at 30 degrees](interpolation/results/rotation/zoom_30deg.png)
+ 
+We rotated each image once and compared it with a reference made from the full-size image. Higher PSNR is better.
+ 
+| Image | Nearest | Bilinear | Bicubic |
+| --- | --- | --- | --- |
+| Drawing (`input.jpg`) | 24.16 dB | 28.37 dB | 29.94 dB |
+| Text page (`sayfa.jpg`) | 24.41 dB | 27.25 dB | 27.70 dB |
+| Checkerboard (`test.jpg`) | 21.34 dB | 36.07 dB | 39.76 dB |
+ 
+Bicubic gives the best quality but it is also the slowest.
+ 
+## 3. Finding the angle
+ 
+Canny finds the edges and the Hough transform finds the straight lines. The most common line angle is the rotation angle. Then the page is rotated back by that angle.
+ 
+| Rotated page (30°) | Straightened page |
+| --- | --- |
+| ![Rotated page](alignment/gun3_donmus.png) | ![Straightened page](alignment/gun3_duzeltilmis.png) |
+ 
+These two images come from `gun3.py`, which keeps the original image size, so the corners are cut. `proje.py` does not cut them.
+ 
+## 4. Results of the combined program
  
 `proje.py` tests `alignment/sayfa.jpg` at 24 angles (0-345, every 15 degrees).
  
@@ -48,11 +78,14 @@ There is more about the quality tests in [interpolation/README.md](interpolation
 | Bilinear | 0.01° | 5.39 |
 | Bicubic | 0.01° | 3.15 |
  
-Nearest has the lowest alignment error only because most pixels go back to their old places when the page is rotated back. When we rotate once and measure, bicubic is the best and nearest is the worst.
+Nearest has the lowest alignment error only because most pixels go back to their old places when the page is rotated back. The table in section 2 is better for comparing quality.
+ 
+## 5. Why some images have ambiguous orientations
+ 
+A square looks the same every 90 degrees and a circle looks the same at every angle, so their real rotation cannot be known from the image. Text lines look the same after 180 degrees, so the program needs the original page to know if the page is upside down.
  
 ## Limits
  
-- The angle is found from straight lines, so it works on text pages but not on every image.
-- Lines look the same after 180 degrees. The program needs the original page to know if the page is upside down.
-- A square looks the same every 90 degrees and a circle at every angle, so their real rotation cannot be known from the image.
+The angle is found from straight lines, so it works on text pages but not on every image. We tested it with one page.
+ 
  
