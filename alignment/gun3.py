@@ -16,7 +16,7 @@ def aci_tahmin(resim):
     edges = cv2.Canny(resim, 50, 150)
     lines = cv2.HoughLinesP(edges, 1, np.pi / 180, 100,
                             minLineLength=w // 8, maxLineGap=10)
-    if lines is None:
+    if lines is None or len(lines) == 0:  # newer OpenCV returns an empty array
         return None
     x1, y1, x2, y2 = lines.reshape(-1, 4).T.astype(float)
     acilar = np.degrees(np.arctan2(-(y2 - y1), x2 - x1)) % 180
